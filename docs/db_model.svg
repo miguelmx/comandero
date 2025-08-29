@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+  <style>
+    .tbl { fill:#fff; stroke:#111; stroke-width:1.5px }
+    .title { font: bold 14px/18px Helvetica, Arial, sans-serif }
+    .col { font: 12px/16px Helvetica, Arial, sans-serif }
+    .arrow { stroke:#333; stroke-width:1.6; fill:none; marker-end: url(#arrowhead) }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- users -->
+  <rect class="tbl" x="40" y="40" width="260" height="120" rx="6"/>
+  <text class="title" x="60" y="62">users</text>
+  <text class="col" x="60" y="86">id : PK</text>
+  <text class="col" x="60" y="104">email</text>
+  <text class="col" x="60" y="122">name</text>
+  <text class="col" x="60" y="140">status : FK -> status_descriptions.id</text>
+
+  <!-- status_descriptions -->
+  <rect class="tbl" x="360" y="40" width="260" height="100" rx="6"/>
+  <text class="title" x="380" y="62">status_descriptions</text>
+  <text class="col" x="380" y="86">id : PK</text>
+  <text class="col" x="380" y="104">key</text>
+  <text class="col" x="380" y="122">label</text>
+
+  <!-- roles -->
+  <rect class="tbl" x="40" y="200" width="260" height="100" rx="6"/>
+  <text class="title" x="60" y="222">roles</text>
+  <text class="col" x="60" y="246">id : PK</text>
+  <text class="col" x="60" y="264">name</text>
+  <text class="col" x="60" y="282">default_frontend</text>
+
+  <!-- companies -->
+  <rect class="tbl" x="360" y="200" width="300" height="110" rx="6"/>
+  <text class="title" x="380" y="222">companies</text>
+  <text class="col" x="380" y="246">id : PK</text>
+  <text class="col" x="380" y="264">name</text>
+  <text class="col" x="380" y="282">owner_user_id : FK -> users.id</text>
+
+  <!-- company_users -->
+  <rect class="tbl" x="740" y="200" width="320" height="110" rx="6"/>
+  <text class="title" x="760" y="222">company_users</text>
+  <text class="col" x="760" y="246">id : PK</text>
+  <text class="col" x="760" y="264">company_id : FK -> companies.id</text>
+  <text class="col" x="760" y="282">user_id : FK -> users.id</text>
+  <text class="col" x="760" y="300">role_id : FK -> roles.id</text>
+
+  <!-- auth_providers -->
+  <rect class="tbl" x="40" y="360" width="360" height="120" rx="6"/>
+  <text class="title" x="60" y="382">auth_providers</text>
+  <text class="col" x="60" y="406">id : PK</text>
+  <text class="col" x="60" y="424">user_id : FK -> users.id</text>
+  <text class="col" x="60" y="442">provider, provider_user_id, password_hash</text>
+
+  <!-- applications -->
+  <rect class="tbl" x="440" y="360" width="260" height="100" rx="6"/>
+  <text class="title" x="460" y="382">applications</text>
+  <text class="col" x="460" y="406">id : PK</text>
+  <text class="col" x="460" y="424">key</text>
+  <text class="col" x="460" y="442">domain</text>
+
+  <!-- sessions -->
+  <rect class="tbl" x="760" y="360" width="260" height="100" rx="6"/>
+  <text class="title" x="780" y="382">sessions</text>
+  <text class="col" x="780" y="406">id : PK</text>
+  <text class="col" x="780" y="424">user_id : FK -> users.id</text>
+  <text class="col" x="780" y="442">token, expires_at</text>
+
+  <!-- audit_logs -->
+  <rect class="tbl" x="1120" y="40" width="240" height="160" rx="6"/>
+  <text class="title" x="1140" y="62">audit_logs</text>
+  <text class="col" x="1140" y="86">id : PK</text>
+  <text class="col" x="1140" y="104">actor_user_id : FK -> users.id</text>
+  <text class="col" x="1140" y="122">action, target_type, target_id</text>
+
+  <!-- arrows -->
+  <path class="arrow" d="M300,90 L360,90" />
+  <path class="arrow" d="M420,120 L420,200" />
+  <path class="arrow" d="M420,250 L360,250" />
+  <path class="arrow" d="M660,250 L740,250" />
+  <path class="arrow" d="M300,240 L360,240" />
+  <path class="arrow" d="M300,420 L360,420" />
+  <path class="arrow" d="M660,420 L740,420" />
+  <path class="arrow" d="M1020,120 L1120,120" />
+
+  <!-- legend -->
+  <text class="col" x="40" y="540">Diagram generated (approx.) — tables and FKs from schema.sql</text>
+
+</svg>
