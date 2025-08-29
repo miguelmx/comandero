@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuarios - Comandero</title>
+  </head>
+  <body>
+    <h1>Usuarios - Comandero</h1>
+    <p>Registro / Login mínimo (mock)</p>
+    <form id="login">
+      <input id="email" placeholder="email" />
+      <input id="password" type="password" placeholder="password" />
+      <button type="submit">Login</button>
+    </form>
+    <script>
+      const form = document.getElementById('login');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const res = await fetch('/api/auth/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email,password}) });
+        const data = await res.json();
+        alert(JSON.stringify(data));
+      });
+    </script>
+  </body>
+ </html>

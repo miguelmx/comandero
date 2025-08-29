@@ -1,0 +1,21 @@
+digraph db_model {
+  rankdir=LR;
+  node [shape=record,fontname=Helvetica];
+
+  users [label="{users|id: PK\lemail\lname\lstatus_id\lcreated_at\lupdated_at\l}"];
+  status_descriptions [label="{status_descriptions|id: PK\lkey\llabel\ldescription\l}"];
+  companies [label="{companies|id: PK\lname\lowner_user_id\lcreated_at\ldeleted_at\l}"];
+  company_users [label="{company_users|id: PK\lcompany_id: FK\luser_id: FK\lrole_id: FK\lcreated_at\l}"];
+  roles [label="{roles|id: PK\lname\ldefault_frontend\lpermissions(json)\l}"];
+  applications [label="{applications|id: PK\lkey\ldomain\ldescription\l}"];
+  sessions [label="{sessions|id: PK\luser_id: FK\ltoken\lexpires_at\l}"];
+  audit_logs [label="{audit_logs|id: PK\lactor_user_id\laction\ltarget_type\ltarget_id\lpayload\lcreated_at\l}"];
+
+  users -> status_descriptions [label="status_id -> id",arrowhead=normal];
+  companies -> users [label="owner_user_id -> users.id",arrowhead=normal];
+  company_users -> companies [label="company_id -> companies.id",arrowhead=normal];
+  company_users -> users [label="user_id -> users.id",arrowhead=normal];
+  company_users -> roles [label="role_id -> roles.id",arrowhead=normal];
+  sessions -> users [label="user_id -> users.id",arrowhead=normal];
+  audit_logs -> users [label="actor_user_id -> users.id",arrowhead=normal];
+}

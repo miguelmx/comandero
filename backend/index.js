@@ -40,6 +40,32 @@ app.get('/status_descriptions', async (req, res) => {
   }
 });
 
+// Minimal auth scaffold (mock, not production)
+app.post('/auth/register', async (req, res) => {
+  const { email, password, name } = req.body;
+  if (!email) return res.status(400).json({ error: 'missing_email' });
+  try {
+    const [result] = await pool.query('INSERT INTO users (email, name) VALUES (?,?)', [email, name || null]);
+    res.json({ id: result.insertId, email, name });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'db_error' });
+  }
+});
+
+app.post('/auth/login', async (req, res) => {
+  const { email } = req.body;
+  if (!email) return res.status(400).json({ error: 'missing_email' });
+  try {
+    const [rows] = await pool.query('SELECT id, email, name, status FROM users WHERE email = ? LIMIT 1', [email]);
+    if (!rows || rows.length === 0) return res.status(404).json({ error: 'not_found' });
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'db_error' });
+  }
+});
+
 // Swagger UI
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger.json');
