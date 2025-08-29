@@ -1,0 +1,73 @@
+	"info": {
+		"title": "Comandero API",
+		"version": "0.1.0",
+		"description": "API mínima para Comandero scaffold"
+	},
+	"paths": {
+		"/health": {
+			"get": {
+				"summary": "Health check",
+				"responses": {
+					"200": { "description": "OK" }
+				}
+			}
+		},
+		"/users": {
+			"get": {
+				"summary": "List users",
+				"responses": {
+					"200": { "description": "A list of users" },
+					"500": { "description": "DB error" }
+				}
+			}
+		},
+		"/status_descriptions": {
+			"get": {
+				"summary": "Internal status descriptions",
+				"description": "Configuration table - internal use",
+				"responses": {
+					"200": { "description": "A list of status descriptions" },
+					"500": { "description": "DB error" }
+				}
+			}
+		}
+	}
+}
+{
+	"openapi": "3.0.0",
+	"info": {
+		"title": "Comandero API",
+		"version": "0.1.0",
+		"description": "API mínima para Comandero scaffold"
+	},
+	"paths": {
+		"/health": {
+			"get": {
+				"summary": "Health check",
+				"responses": {
+					"200": { "description": "OK" }
+				}
+			}
+		},
+		"/users": {
+			"get": {
+				"summary": "List users",
+				"responses": {
+					"200": { "description": "A list of users" },
+					"500": { "description": "DB error" }
+				}
+			}
+		},
+		"/status_descriptions": {
+			"get": {
+				"summary": "Internal status descriptions",
+				"description": "Configuration table - internal use",
+				"responses": {
+					"200": { "description": "A list of status descriptions" },
+					"500": { "description": "DB error" }
+				}
+			}
+		}
+	}
+}
++

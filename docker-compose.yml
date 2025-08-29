@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: comandero
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - '3306:3306'
+
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - mariadb
+    ports:
+      - '3000:3000'
+  # For development you can enable a bind mount, but it will overwrite node_modules
+  # volumes:
+  #   - ./backend:/usr/src/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '5173:80'
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
